@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Catalog — AURELIA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dusty-rose': '#C98291',
+        'ivory': '#FFF9F3',
+        'soft-beige': '#E9DCCF',
+        'sage-green': '#A8B5A0',
+        'warm-brown': '#6B5148',
+        'gold-accent': '#C5A059',
+        'success': '#386944',
+        'on-success': '#FFFFFF',
+        'warning': '#8C6239',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#894C5A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFECEE',
+        'light-on-primary-container': '#380A18',
+        'light-secondary': '#566250',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8F5DE',
+        'light-on-secondary-container': '#141E10',
+        'light-surface': '#FFF9F3',
+        'light-on-surface': '#2A1710',
+        'light-surface-container-low': '#F8EFE6',
+        'light-surface-container': '#E9DCCF',
+        'light-surface-container-high': '#DFCFC0',
+        'light-on-surface-variant': '#6B5148',
+        'light-outline': '#A98A80',
+        'light-outline-variant': '#E2BFB4',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Header Shell -->
+    <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="index.html" class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md" data-design-text-token="title-md">A</span>
+          <span class="font-headline text-headline-md text-light-on-surface tracking-tight" data-design-text-token="headline-md">AURELIA</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="index.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="#catalog" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Shop</a>
+          <a href="#catalog" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Collections</a>
+          <a href="about.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+          <a href="about.html#contact" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="https://instagram.com/buy_aurelia" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs md:gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-sm md:px-gutter-md py-2 font-label text-label-md shadow-sm transition-colors duration-state-change hover:bg-warm-brown">
+            <span class="material-symbols-outlined text-base md:text-lg" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-md">Order via Instagram</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="catalog" class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-section flex flex-col gap-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">All Published Products</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Complete 17-piece collection imported from your catalog. Prices update live from Admin.</p>
+        </div>
+        <span class="font-mono text-mono-md text-light-on-surface-variant" id="result-count" data-design-text-token="mono-md">17 products</span>
+      </div>
+
+      <!-- Search, Category Filter & Sort -->
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md">
+        <div class="relative flex-1 max-w-md flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-lg" aria-hidden="true">search</span>
+          <input id="search-input" type="search" placeholder="Search lip balms, bangles, necklaces..." class="w-full rounded-full bg-light-surface border border-light-outline-variant pl-10 pr-gutter-md py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter by category">
+          <button type="button" data-cat="all" class="cat-btn rounded-full bg-light-primary text-light-on-primary px-gutter-md py-1.5 font-label text-label-md">All</button>
+          <button type="button" data-cat="Lip &amp; Cheek Beauty" class="cat-btn rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant px-gutter-md py-1.5 font-label text-label-md hover:bg-light-surface-container">Lip &amp; Cheek</button>
+          <button type="button" data-cat="Hair Accessories" class="cat-btn rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant px-gutter-md py-1.5 font-label text-label-md hover:bg-light-surface-container">Hair</button>
+          <button type="button" data-cat="Necklaces" class="cat-btn rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant px-gutter-md py-1.5 font-label text-label-md hover:bg-light-surface-container">Necklaces</button>
+          <button type="button" data-cat="Bracelets &amp; Bangles" class="cat-btn rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant px-gutter-md py-1.5 font-label text-label-md hover:bg-light-surface-container">Bracelets</button>
+          <button type="button" data-cat="Earrings" class="cat-btn rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant px-gutter-md py-1.5 font-label text-label-md hover:bg-light-surface-container">Earrings</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch"></div>
+    </main>
+
+    <!-- Shared Footer Shell -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col md:flex-row items-center justify-between gap-gutter-md">
+        <div class="flex flex-col items-center md:items-start gap-gutter-xs">
+          <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">AURELIA</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Little Things, Beautiful Moments.</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#catalog" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary" data-design-text-token="label-md">Shop</a>
+          <a href="https://instagram.com/buy_aurelia" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">@buy_aurelia on Instagram</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="808f48c5ea86da1d===../../page_1_img_1.jpg|||4080d603d83b404b===../../page_2_img_1.jpg|||a59f9cd2c25a96f2===../../page_3_img_1.jpg|||850de63d7a0fbf7d===../../page_5_img_1.jpg|||b806beed78002995===../../page_6_img_1.jpg|||0eff593eff8053d3===../../page_7_img_1.jpg|||487d8d6a3a98b54c===../../page_8_img_1.jpg|||c2942e62416bc11d===../../page_9_img_1.jpg|||a1cf740e5db23329===../../page_10_img_1.jpg|||945d7154db1bc6b2===../../page_11_img_1.jpg|||23926974ccfb2b9b===../../page_12_img_1.jpg|||341e8052fad19ecc===../../page_14_img_1.jpg|||5f6358e4bc004b3c===../../page_17_img_1.jpg|||7baee5420683a6ee===../../page_19_img_1.jpg|||b2dccb9df227ba3d===../../page_21_img_1.jpg|||b1aab98d7543308a===../../page_23_img_1.jpg|||4fe6daaa3070d1b3===../../page_25_img_1.jpg">
+    const PRODUCTS = [
+      { id: 1, name: "ME-ON Pout n' Pop Cherry Lip Balm", category: "Lip & Cheek Beauty", status: "New Arrival", img: "product-01.jpg" },
+      { id: 2, name: "Kiss Beauty Blush Soft (15g)", category: "Lip & Cheek Beauty", status: "In Stock", img: "product-02.jpg" },
+      { id: 3, name: "Swiss Beauty Color Changing Lip Balm", category: "Lip & Cheek Beauty", status: "In Stock", img: "product-03.jpg" },
+      { id: 4, name: "MATTEME Kiss Me Berry Lip Gloss", category: "Lip & Cheek Beauty", status: "In Stock", img: "product-04.jpg" },
+      { id: 5, name: "HUDA MATTE Tulip Charm Lip Gloss", category: "Lip & Cheek Beauty", status: "New Arrival", img: "product-05.jpg" },
+      { id: 6, name: "Ivory Pom-Pom & Tulip Bow Scrunchie", category: "Hair Accessories", status: "In Stock", img: "product-06.jpg" },
+      { id: 7, name: "Blush Pink Pearl Lace Bow Scrunchie", category: "Hair Accessories", status: "In Stock", img: "product-07.jpg" },
+      { id: 8, name: "Pastel Pink Roman Cuff Bracelet", category: "Bracelets & Bangles", status: "In Stock", img: "product-08.jpg" },
+      { id: 9, name: "Gold Herringbone Butterfly Bracelet", category: "Bracelets & Bangles", status: "In Stock", img: "product-09.jpg" },
+      { id: 10, name: "Sculptural Chunky Gold Square Hoops", category: "Earrings", status: "In Stock", img: "product-10.jpg" },
+      { id: 11, name: "Turquoise & Pink Clover Enamel Bangle", category: "Bracelets & Bangles", status: "New Arrival", img: "product-11.jpg" },
+      { id: 12, name: "Black & Ivory Polka-Stone Bangle", category: "Bracelets & Bangles", status: "In Stock", img: "product-12.jpg" },
+      { id: 13, name: "Open Heart Gold Snake-Chain Necklace", category: "Necklaces", status: "In Stock", img: "product-13.jpg" },
+      { id: 14, name: "Octagonal Black Dial Watch Bracelet", category: "Bracelets & Bangles", status: "Coming Soon", img: "product-14.jpg" },
+      { id: 15, name: "Puffed Gold Heart Pendant Necklace", category: "Necklaces", status: "In Stock", img: "product-15.jpg" },
+      { id: 16, name: "Double-Layer Herringbone Bow Necklace", category: "Necklaces", status: "New Arrival", img: "product-16.jpg" },
+      { id: 17, name: "Moon & Crystal Daisy Charm Necklace", category: "Necklaces", status: "In Stock", img: "product-17.jpg" }
+    ];
+
+    let activeCat = "all";
+    const grid = document.getElementById("product-grid");
+    const countEl = document.getElementById("result-count");
+    const searchInput = document.getElementById("search-input");
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => (activeCat === "all" || p.category === activeCat) && (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)));
+      countEl.textContent = filtered.length + (filtered.length === 1 ? " product" : " products");
+      grid.innerHTML = filtered.map(p => {
+        const badgeClass = p.status === "Coming Soon"
+          ? "bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant"
+          : p.status === "New Arrival"
+          ? "bg-light-primary-container text-light-on-primary-container"
+          : "bg-light-secondary-container text-light-on-secondary-container";
+        const ctaText = p.status === "Coming Soon" ? "Enquire on Instagram" : "Order via Instagram";
+        return `
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex flex-col justify-between shadow-sm">
+            <div class="aspect-[4/5] w-full bg-light-surface-container overflow-hidden">
+              <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+              <header class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">${p.category}</span>
+                  <span class="inline-flex items-center rounded-full px-2.5 py-0.5 font-label text-label-sm ${badgeClass}" data-design-text-token="label-sm">${p.status}</span>
+                </div>
+                <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">${p.name}</h2>
+              </header>
+              <div class="flex flex-col gap-gutter-sm">
+                <p class="font-mono text-mono-md text-light-primary" data-design-text-token="mono-md">Price Coming Soon</p>
+                <a href="https://instagram.com/buy_aurelia" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-warm-brown">
+                  <span data-design-text-token="label-lg">${ctaText}</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll(".cat-btn").forEach(b => {
+          b.className = b === btn
+            ? "cat-btn rounded-full bg-light-primary text-light-on-primary px-gutter-md py-1.5 font-label text-label-md"
+            : "cat-btn rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant px-gutter-md py-1.5 font-label text-label-md hover:bg-light-surface-container";
+        });
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
+
+
+</body></html>
